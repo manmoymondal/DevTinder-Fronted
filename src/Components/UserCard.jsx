@@ -3,6 +3,7 @@ import React from "react";
 import { BASE_URL } from "../utils/constants";
 import { useDispatch } from "react-redux";
 import { removeUserFromFeed } from "../utils/feedSlice";
+import { getSafeImageUrl } from "../utils/imageUrl";
 
 const UserCard = ({ user }) => {
   console.log(user);
@@ -30,7 +31,7 @@ const UserCard = ({ user }) => {
   return (
     <div className="card grid-rows-1 bg-base-300 w-96 shadow-xl p-3">
       <figure>
-        <img src={photoURL} alt="Shoes" />
+        <img src={getSafeImageUrl(photoURL)} alt={`${firstName}'s profile`} />
       </figure>
       <div className="card-body">
         <h2 className="card-title">{firstName + " " + lastName}</h2>

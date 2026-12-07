@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { BASE_URL } from "../utils/constants";
 import { useDispatch, useSelector } from "react-redux";
 import { addRequests, removeRequest } from "../utils/requestSlice";
+import { getSafeImageUrl } from "../utils/imageUrl";
 
 const Requests = () => {
   const dispatch = useDispatch();
@@ -65,7 +66,7 @@ const Requests = () => {
               <img
                 alt="photo"
                 className="w-14 h-14 rounded-full object-contain"
-                src={photoURL}
+                src={getSafeImageUrl(photoURL)}
               />
             </div>
             <div className="text-left m-4 p-4 ">

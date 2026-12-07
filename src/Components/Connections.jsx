@@ -3,6 +3,7 @@ import { BASE_URL } from "../utils/constants";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addConnection, removeConnection } from "../utils/connectionSlice";
+import { getSafeImageUrl } from "../utils/imageUrl";
 
 const Connections = () => {
  
@@ -50,7 +51,7 @@ const Connections = () => {
               <img
                 alt="photo"
                 className="w-14 h-14 rounded-full object-contain"
-                src={photoURL}
+                src={getSafeImageUrl(photoURL)}
               />
             </div>
             <div className="text-left m-4 p-4 ">

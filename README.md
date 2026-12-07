@@ -48,7 +48,7 @@ npm run dev
 
 ## 🔧 API Endpoints
 
-The frontend interacts with the backend API hosted in the [devTinder-backend](https://github.com/akshadjaiswal/devTinder-backend). Ensure the backend is running before using the frontend.
+The frontend proxies `/api` requests to the [devTinder-backend](https://github.com/akshadjaiswal/devTinder-backend) at `http://localhost:7777` by default, stripping the `/api` prefix. Ensure the backend is running before using the frontend. To use a different backend origin, set `VITE_API_TARGET` in `.env.local`.
 
 ## 🚀 Deployment
 
